@@ -279,7 +279,7 @@ export default function Gallery() {
             <div className="relative">
               <div className="absolute bottom-10 left-8 top-8 hidden w-px bg-border lg:block" />
               <div className="space-y-20">
-                {stages.map((stage, stageIndex) => {
+                {stages.map((stage) => {
                   const Icon = stage.icon;
                   const [lead, ...supporting] = stage.items;
 

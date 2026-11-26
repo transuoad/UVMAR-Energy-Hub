@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "vZCI0oagKPf_rhn0TmpXy"
@@ -24,3 +23,31 @@ id = "F73kk3I2o4XDTkl2lOQYN"
 uri = "file://artifacts/uvmar-website/public/images/solar-closeup.png"
 type = "image"
 title = "solar panels close-up"
+
+[[outputs]]
+id = "XH4BTZZLStuKnTArqaASn"
+uri = "file://docs/client-hosting.md"
+type = "text"
+title = "UVMAR agency hosting handover"
+description = "Build instructions, shared-hosting requirements, email setup and staging checks."
+logical_id = "07e3ff1a-f3a3-4945-9f00-537f146ab699"
+content_hash = "sha256:7a861ae31c38c5f937f618c0667fa3a111b16d66d02ee990d7b466479f51b955"
+size = 11773
+mtime_ms = 1795695357280
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:097c3b47-04b1-4e3e-a95a-5587940ebece/07e3ff1a-f3a3-4945-9f00-537f146ab699/0202d967-95df-46f3-a6b7-c0888680d27c"
+storage_version_token = "1795695588488030"
+content_type = "text/markdown"
+
+[[outputs]]
+id = "cDJ3fvSYYQpMJHqXfKByf"
+uri = "file://docs/audit-status.md"
+type = "text"
+title = "Status of all 12 client findings"
+description = "What was implemented and what still requires agency or client action."
+logical_id = "b1854ba9-d32b-417e-9174-3ca389dfe434"
+content_hash = "sha256:1f63a7586f8efa1861a570b70a8aa68e065634029b1b14e57fef920ed5ad59d1"
+size = 2942
+mtime_ms = 1795695512601
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:097c3b47-04b1-4e3e-a95a-5587940ebece/b1854ba9-d32b-417e-9174-3ca389dfe434/04e2b4cc-ae26-46cf-bf5b-7e890ec676af"
+storage_version_token = "1795695589781266"
+content_type = "text/markdown"

@@ -5,6 +5,92 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
+export type ClientErrorInputKind =
+  (typeof ClientErrorInputKind)[keyof typeof ClientErrorInputKind];
+
+export const ClientErrorInputKind = {
+  render: "render",
+  runtime: "runtime",
+  promise: "promise",
+} as const;
+
+export interface ClientErrorInput {
+  kind: ClientErrorInputKind;
+}
+
+export interface ContactChallenge {
+  question: string;
+  token: string;
+}
+
+export type EnquiryReceiptStatus =
+  (typeof EnquiryReceiptStatus)[keyof typeof EnquiryReceiptStatus];
+
+export const EnquiryReceiptStatus = {
+  accepted: "accepted",
+} as const;
+
+export interface EnquiryReceipt {
+  status: EnquiryReceiptStatus;
+}
+
+export type EnquiryInputLeadGeneration =
+  (typeof EnquiryInputLeadGeneration)[keyof typeof EnquiryInputLeadGeneration];
+
+export const EnquiryInputLeadGeneration = {
+  quote: "quote",
+  "site-survey": "site-survey",
+  consultation: "consultation",
+  "feasibility-study": "feasibility-study",
+  callback: "callback",
+  "product-information": "product-information",
+  "amc-om-support": "amc-om-support",
+  "partnership-dealer-enquiry": "partnership-dealer-enquiry",
+} as const;
+
+export type EnquiryInputService =
+  (typeof EnquiryInputService)[keyof typeof EnquiryInputService];
+
+export const EnquiryInputService = {
+  rooftop: "rooftop",
+  ground: "ground",
+  solarpark: "solarpark",
+  epc: "epc",
+  om: "om",
+  land: "land",
+  transmission: "transmission",
+  other: "other",
+} as const;
+
+export interface EnquiryInput {
+  /**
+   * @minLength 2
+   * @maxLength 100
+   */
+  name: string;
+  /** @maxLength 254 */
+  email: string;
+  /**
+   * @minLength 10
+   * @maxLength 25
+   * @pattern ^[+0-9() .-]{10,25}$
+   */
+  phone: string;
+  leadGeneration: EnquiryInputLeadGeneration;
+  service: EnquiryInputService;
+  /**
+   * @minLength 10
+   * @maxLength 5000
+   */
+  message: string;
+  /** @maxLength 200 */
+  website: string;
+  /** @maxLength 512 */
+  challengeToken: string;
+  /** @maxLength 10 */
+  challengeAnswer: string;
+}
+
 export interface HealthStatus {
   status: string;
 }

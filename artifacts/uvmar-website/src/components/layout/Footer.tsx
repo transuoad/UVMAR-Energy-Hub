@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import logoPath from "@assets/Color_and_black_4x-removebg-preview_1776250233659.png";
+import { asset } from "@/lib/utils";
+const logoPath = asset("/images/uvmar-logo.png");
 import { Mail, MapPin, MessageCircle, Phone, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {

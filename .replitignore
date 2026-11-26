@@ -4,3 +4,8 @@
 # No need to store the pnpm store twice.
 .local
 /generated-artifacts/
+.env
+.env.*
+!.env.example
+# Original business source documents are not deployment content.
+attached_assets

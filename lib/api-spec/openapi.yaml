@@ -11,6 +11,65 @@ tags:
   - name: health
     description: Health operations
 paths:
+  /contact/challenge:
+    get:
+      operationId: getContactChallenge
+      summary: Get a short-lived contact-form arithmetic challenge
+      responses:
+        "200":
+          description: Challenge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactChallenge"
+        "429":
+          description: Too many requests
+  /contact:
+    post:
+      operationId: submitContact
+      summary: Submit a validated enquiry for email delivery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnquiryInput"
+      responses:
+        "200":
+          description: Accepted by the configured mail server
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnquiryReceipt"
+        "400":
+          description: Invalid enquiry or expired challenge
+        "403":
+          description: Origin not permitted
+        "413":
+          description: Request too large
+        "429":
+          description: Too many attempts
+        "502":
+          description: Mail delivery failed
+        "503":
+          description: Mail service not configured
+  /client-errors:
+    post:
+      operationId: reportClientError
+      summary: Record an anonymous UI failure category without error text or personal data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientErrorInput"
+      responses:
+        "204":
+          description: Recorded
+        "400":
+          description: Invalid report
+        "429":
+          description: Too many reports
   /healthz:
     get:
       operationId: healthCheck
@@ -26,6 +85,66 @@ paths:
                 $ref: "#/components/schemas/HealthStatus"
 components:
   schemas:
+    ClientErrorInput:
+      type: object
+      additionalProperties: false
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          enum: [render, runtime, promise]
+    ContactChallenge:
+      type: object
+      required: [question, token]
+      properties:
+        question:
+          type: string
+        token:
+          type: string
+    EnquiryReceipt:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [accepted]
+    EnquiryInput:
+      type: object
+      additionalProperties: false
+      required: [name, email, phone, leadGeneration, service, message, website, challengeToken, challengeAnswer]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        phone:
+          type: string
+          minLength: 10
+          maxLength: 25
+          pattern: '^[+0-9() .-]{10,25}$'
+        leadGeneration:
+          type: string
+          enum: [quote, site-survey, consultation, feasibility-study, callback, product-information, amc-om-support, partnership-dealer-enquiry]
+        service:
+          type: string
+          enum: [rooftop, ground, solarpark, epc, om, land, transmission, other]
+        message:
+          type: string
+          minLength: 10
+          maxLength: 5000
+        website:
+          type: string
+          maxLength: 200
+        challengeToken:
+          type: string
+          maxLength: 512
+        challengeAnswer:
+          type: string
+          maxLength: 10
     HealthStatus:
       type: object
       properties:

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getContactChallenge, submitContact, type ContactChallenge, type EnquiryInput } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, ArrowRight, MessageCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -12,12 +13,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const formSchema = z.object({
-  name: z.string().min(2, "Name is required"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(10, "Valid phone number is required"),
+  name: z.string().trim().min(2, "Name is required").max(100),
+  email: z.string().email("Invalid email address").max(254),
+  phone: z.string().min(10, "Valid phone number is required").max(25).regex(/^[+0-9() .-]+$/, "Enter a valid phone number"),
   leadGeneration: z.string().min(1, "Please select an enquiry purpose"),
   service: z.string().min(1, "Please select a service"),
-  message: z.string().min(10, "Message is required")
+  message: z.string().trim().min(10, "Message is required").max(5000)
 });
 
 const leadGenerationOptions = [
@@ -34,20 +35,52 @@ const leadGenerationOptions = [
 export default function Contact() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [challenge, setChallenge] = useState<ContactChallenge | null>(null);
+  const [answer, setAnswer] = useState("");
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState("");
+  const [loadingChallenge, setLoadingChallenge] = useState(false);
+
+  async function refreshChallenge() {
+    setLoadingChallenge(true);
+    setChallenge(null);
+    setAnswer("");
+    try {
+      setChallenge(await getContactChallenge());
+    } catch {
+      setStatus("Verification is unavailable. Please email info@uvmar.in directly.");
+    } finally {
+      setLoadingChallenge(false);
+    }
+  }
+  useEffect(() => { void refreshChallenge(); }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { name: "", email: "", phone: "", leadGeneration: "", service: "", message: "" }
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (isSubmitting || !challenge) return;
     setIsSubmitting(true);
-    setTimeout(() => {
-      console.log(values);
-      setIsSubmitting(false);
-      toast({ title: "Inquiry Received", description: "An engineering representative will contact you shortly." });
+    setStatus("");
+    try {
+      const result = await submitContact({
+        ...values,
+        leadGeneration: values.leadGeneration as EnquiryInput["leadGeneration"],
+        service: values.service as EnquiryInput["service"],
+        website, challengeToken: challenge.token, challengeAnswer: answer,
+      });
+      if (result.status !== "accepted") throw new Error("Unconfirmed delivery");
+      setStatus("Your enquiry has been accepted by our mail service. Our team will be in touch.");
+      toast({ title: "Enquiry sent", description: "Our team will be in touch." });
       form.reset();
-    }, 1000);
+    } catch {
+      setStatus("Your enquiry was not sent. Your entries have been kept. Please check the verification question, try again later, or email info@uvmar.in.");
+    } finally {
+      setIsSubmitting(false);
+      await refreshChallenge();
+    }
   }
 
   return (
@@ -293,13 +326,35 @@ export default function Contact() {
                     )}
                   />
 
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="enquiry-website">Leave this field empty</label>
+                    <input id="enquiry-website" name="website" tabIndex={-1} autoComplete="off"
+                      value={website} onChange={(event) => setWebsite(event.target.value)} />
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="enquiry-verification" className="block text-sm font-medium">
+                      Verification: {challenge?.question ?? "Loading verification question…"}
+                    </label>
+                    <Input id="enquiry-verification" value={answer} required maxLength={10} inputMode="numeric"
+                      autoComplete="off" onChange={(event) => setAnswer(event.target.value)}
+                      aria-describedby="verification-help" disabled={!challenge || isSubmitting} />
+                    <p id="verification-help" className="text-xs text-muted-foreground">
+                      Answer the simple question to help prevent automated submissions. Questions expire after 10 minutes.
+                    </p>
+                    <button type="button" onClick={() => void refreshChallenge()}
+                      disabled={loadingChallenge || isSubmitting} className="text-sm underline">
+                      {loadingChallenge ? "Loading…" : "Get another question"}
+                    </button>
+                    <p className="text-sm text-muted-foreground">Prefer email? <a className="underline" href="mailto:info@uvmar.in">info@uvmar.in</a></p>
+                  </div>
                   <Button
                     type="submit"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || !challenge || !answer.trim()}
                     className="w-full bg-foreground text-background hover:bg-primary transition-colors rounded-none h-14 text-sm uppercase tracking-widest font-bold mt-4"
                   >
                     {isSubmitting ? "Processing..." : "Submit Inquiry"}
                   </Button>
+                  <p role="status" aria-live="polite" className="text-sm leading-relaxed">{status}</p>
                 </form>
               </Form>
             </motion.div>

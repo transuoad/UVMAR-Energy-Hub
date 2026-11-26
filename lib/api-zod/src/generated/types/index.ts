@@ -6,4 +6,12 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./clientErrorInput";
+export * from "./clientErrorInputKind";
+export * from "./contactChallenge";
+export * from "./enquiryInput";
+export * from "./enquiryInputLeadGeneration";
+export * from "./enquiryInputService";
+export * from "./enquiryReceipt";
+export * from "./enquiryReceiptStatus";
 export * from "./healthStatus";

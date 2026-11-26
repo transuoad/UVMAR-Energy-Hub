@@ -1,1 +1,2 @@
 - [Solar park source interpretation](solar-park-sources.md) — allocation totals and engineering drawing capacities serve different purposes; do not infer park mappings.
+- [Client hosting scope](client-hosting-scope.md) — shared hosting is agency-managed; keep builds portable and the five Solar Parks PDFs public.

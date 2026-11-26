@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { MapPin, Zap, CheckCircle2, Clock, Filter, ArrowUpRight } from "lucide-react";
+import { MapPin, Zap, CheckCircle2, Clock, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { asset } from "@/lib/utils";
 

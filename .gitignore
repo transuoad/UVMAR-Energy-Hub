@@ -50,3 +50,11 @@ Thumbs.db
 /generated-artifacts/
 /.pythonlibs/
 /__pycache__/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/attached_assets/

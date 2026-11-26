@@ -3,6 +3,11 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
+    "lint": "eslint artifacts/uvmar-website/src artifacts/uvmar-website/test artifacts/uvmar-website/vite.config.ts artifacts/uvmar-website/vitest.config.ts artifacts/uvmar-website/seo-plugin.ts artifacts/api-server/src artifacts/api-server/test scripts/*.mjs",
+    "test": "pnpm --filter @workspace/api-server test && pnpm --filter @workspace/uvmar-website test && node --test scripts/*.test.mjs",
+    "build:client": "pnpm --filter @workspace/uvmar-website build && pnpm --filter @workspace/api-server build",
+    "audit:assets": "node scripts/audit-assets.mjs",
+    "test:browser-seo": "node scripts/browser-seo-smoke.mjs",
     "preinstall": "sh -c 'rm -f package-lock.json yarn.lock; case \"$npm_config_user_agent\" in pnpm/*) ;; *) echo \"Use pnpm instead\" >&2; exit 1 ;; esac'",
     "build": "pnpm run typecheck && pnpm -r --if-present run build",
     "typecheck:libs": "tsc --build",
@@ -10,7 +15,11 @@
   },
   "private": true,
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "prettier": "^3.8.1",
+    "sharp": "^0.35.5",
     "typescript": "~5.9.2",
-    "prettier": "^3.8.1"
+    "typescript-eslint": "^8.74.0"
   }
 }

@@ -3,7 +3,8 @@ import { Link, useLocation } from "wouter";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
-import logoPath from "@assets/Color_and_black_4x-removebg-preview_1776250233659.png";
+import { asset } from "@/lib/utils";
+const logoPath = asset("/images/uvmar-logo.png");
 
 const navLinks = [
   { href: "/", label: "Home" },

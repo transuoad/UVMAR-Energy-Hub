@@ -12,6 +12,8 @@ import SolarPark from "@/pages/SolarPark";
 import Projects from "@/pages/Projects";
 import Gallery from "@/pages/Gallery";
 import Contact from "@/pages/Contact";
+import Seo from "@/components/Seo";
+import ErrorBoundary from "@/components/ErrorBoundary";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +40,7 @@ function Router() {
     <>
       <BaseRedirect />
       <ScrollToTop />
+      <Seo />
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/about" component={About} />
@@ -57,6 +60,7 @@ function Router() {
 
 function App() {
   return (
+    <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
@@ -67,6 +71,7 @@ function App() {
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

@@ -8,6 +8,86 @@
 import * as zod from "zod";
 
 /**
+ * @summary Get a short-lived contact-form arithmetic challenge
+ */
+export const GetContactChallengeResponse = zod.object({
+  question: zod.string(),
+  token: zod.string(),
+});
+
+/**
+ * @summary Submit a validated enquiry for email delivery
+ */
+export const submitContactBodyNameMin = 2;
+export const submitContactBodyNameMax = 100;
+
+export const submitContactBodyEmailMax = 254;
+
+export const submitContactBodyPhoneMin = 10;
+export const submitContactBodyPhoneMax = 25;
+
+export const submitContactBodyPhoneRegExp = new RegExp("^[+0-9() .-]{10,25}$");
+export const submitContactBodyMessageMin = 10;
+export const submitContactBodyMessageMax = 5000;
+
+export const submitContactBodyWebsiteMax = 200;
+
+export const submitContactBodyChallengeTokenMax = 512;
+
+export const submitContactBodyChallengeAnswerMax = 10;
+
+export const SubmitContactBody = zod.object({
+  name: zod
+    .string()
+    .min(submitContactBodyNameMin)
+    .max(submitContactBodyNameMax),
+  email: zod.string().email().max(submitContactBodyEmailMax),
+  phone: zod
+    .string()
+    .min(submitContactBodyPhoneMin)
+    .max(submitContactBodyPhoneMax)
+    .regex(submitContactBodyPhoneRegExp),
+  leadGeneration: zod.enum([
+    "quote",
+    "site-survey",
+    "consultation",
+    "feasibility-study",
+    "callback",
+    "product-information",
+    "amc-om-support",
+    "partnership-dealer-enquiry",
+  ]),
+  service: zod.enum([
+    "rooftop",
+    "ground",
+    "solarpark",
+    "epc",
+    "om",
+    "land",
+    "transmission",
+    "other",
+  ]),
+  message: zod
+    .string()
+    .min(submitContactBodyMessageMin)
+    .max(submitContactBodyMessageMax),
+  website: zod.string().max(submitContactBodyWebsiteMax),
+  challengeToken: zod.string().max(submitContactBodyChallengeTokenMax),
+  challengeAnswer: zod.string().max(submitContactBodyChallengeAnswerMax),
+});
+
+export const SubmitContactResponse = zod.object({
+  status: zod.enum(["accepted"]),
+});
+
+/**
+ * @summary Record an anonymous UI failure category without error text or personal data
+ */
+export const ReportClientErrorBody = zod.object({
+  kind: zod.enum(["render", "runtime", "promise"]),
+});
+
+/**
  * Returns server health status
  * @summary Health check
  */
